@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>客户端下载</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: #f7f6f2;
+            color: #2c2a27;
+            line-height: 1.65;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans CJK SC", sans-serif;
+        }
+        header {
+            background: #fff;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(187, 142, 17, 0.1);
+        }
+        .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .logo-icon {
+            width: 32px; height: 32px;
+            background: linear-gradient(135deg, #bb8e11, #946f0b);
+            clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+        }
+        .logo-text { font-size: 20px; font-weight: 700; color: #bb8e11; }
+        .nav a { color: #5c5850; text-decoration: none; font-size: 14px; margin-left: 22px; }
+        .nav a:hover { color: #bb8e11; }
+        main { width: min(880px, calc(100% - 32px)); margin: 48px auto 64px; }
+        h1 { font-size: 32px; letter-spacing: -0.03em; margin-bottom: 8px; }
+        .lead { color: #5c5850; margin-bottom: 28px; }
+        .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+        .card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 10px 30px rgba(44, 42, 39, 0.05);
+        }
+        .card h2 { font-size: 22px; margin-bottom: 6px; }
+        .meta { color: #5c5850; min-height: 48px; margin-bottom: 16px; }
+        .btn, button {
+            display: inline-block;
+            background: #bb8e11;
+            color: #fff;
+            border: 0;
+            border-radius: 999px;
+            padding: 10px 18px;
+            text-decoration: none;
+            font: inherit;
+            cursor: pointer;
+        }
+        .btn.ghost, button.ghost { background: transparent; color: #946f0b; }
+        .btn[aria-disabled="true"] { background: #d9d3c5; pointer-events: none; }
+        .admin {
+            margin-top: 28px;
+            background: #fff;
+            border-radius: 16px;
+            padding: 24px;
+        }
+        .admin h2 { font-size: 20px; margin-bottom: 8px; }
+        form { display: grid; gap: 10px; margin-top: 14px; }
+        label { display: grid; gap: 4px; color: #5c5850; font-size: 14px; }
+        input {
+            border: 1px solid #e4dfd4;
+            border-radius: 10px;
+            padding: 10px 12px;
+            font: inherit;
+            color: #2c2a27;
+            background: #fff;
+        }
+        .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+        .message { min-height: 22px; color: #946f0b; }
+        .message.error { color: #9a3412; }
+        footer { text-align: center; color: #8a847a; font-size: 13px; padding-bottom: 28px; }
+        footer a { color: #8a847a; }
+        @media (max-width: 720px) {
+            .cards { grid-template-columns: 1fr; }
+            h1 { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a class="logo" href="/">
+            <span class="logo-icon"></span>
+            <span class="logo-text">信息系统</span>
+        </a>
+        <nav class="nav">
+            <a href="/privacy/">隐私策略</a>
+        </nav>
+    </header>
+    <main>
+        <h1>客户端下载</h1>
+        <p class="lead">安装后在客户端里登录，即可登记这台电脑。Windows 和 Mac（M 芯片）使用各自的安装包。</p>
+        <div class="cards">
+            <article class="card" id="windows">
+                <h2>Windows</h2>
+                <p class="meta" id="windows-meta">正在读取…</p>
+                <div class="row">
+                    <a class="btn" id="windows-link" href="/download/windows/" aria-disabled="true">下载 Windows 版</a>
+                </div>
+            </article>
+            <article class="card" id="macos">
+                <h2>macOS（M 芯片）</h2>
+                <p class="meta" id="macos-meta">正在读取…</p>
+                <a class="btn" id="macos-link" href="/download/macos/" aria-disabled="true">下载 macOS 版</a>
+            </article>
+        </div>
+        <section class="admin" id="admin-box" hidden>
+            <h2>更换安装包</h2>
+            <p class="message" id="replace-message"></p>
+            <form id="windows-form">
+                <h2>Windows</h2>
+                <label>安装包<input type="file" name="file" accept=".exe,application/octet-stream" required></label>
+                <label>版本号<input name="version" placeholder="1.2.0" maxlength="16"></label>
+                <button type="submit">上传并替换</button>
+            </form>
+            <form id="macos-form">
+                <h2>macOS（M 芯片）</h2>
+                <label>安装包<input type="file" name="file" accept=".pkg" required></label>
+                <label>版本号<input name="version" placeholder="1.2.0" maxlength="16"></label>
+                <button type="submit">上传并替换</button>
+            </form>
+        </section>
+    </main>
+    <footer><a href="/privacy/">隐私策略</a></footer>
+    <script>
+        const metas = {
+            windows: document.querySelector("#windows-meta"),
+            macos: document.querySelector("#macos-meta"),
+        }
+        const links = {
+            windows: document.querySelector("#windows-link"),
+            macos: document.querySelector("#macos-link"),
+        }
+
+        function sizeText(bytes) {
+            if (!bytes) return ""
+            if (bytes >= 1024 * 1024) return (bytes / 1024 / 1024).toFixed(1) + " MB"
+            return Math.ceil(bytes / 1024) + " KB"
+        }
+
+        function showCard(platform, item) {
+            if (!item.ready) {
+                metas[platform].textContent = "安装包还没有准备好"
+                links[platform].setAttribute("aria-disabled", "true")
+                return
+            }
+            metas[platform].textContent = "版本 " + item.version + " · " + sizeText(item.size)
+            links[platform].removeAttribute("aria-disabled")
+        }
+
+        async function loadInfo() {
+            const response = await fetch("/download/info/", { credentials: "same-origin" })
+            if (!response.ok) return
+            const data = await response.json()
+            showCard("windows", data.windows)
+            showCard("macos", data.macos)
+            document.querySelector("#admin-box").hidden = !data.admin
+        }
+
+        function bindUpload(form, platform) {
+            form.addEventListener("submit", async (event) => {
+                event.preventDefault()
+                const message = document.querySelector("#replace-message")
+                message.className = "message"
+                message.textContent = "正在上传…"
+                const response = await fetch("/download/" + platform + "/upload/", {
+                    method: "POST",
+                    credentials: "same-origin",
+                    body: new FormData(form),
+                })
+                const data = await response.json().catch(() => ({}))
+                if (!response.ok) {
+                    message.className = "message error"
+                    message.textContent = data.detail || "上传失败"
+                    return
+                }
+                message.textContent = "已替换为 " + data.filename
+                form.reset()
+                await loadInfo()
+            })
+        }
+
+        bindUpload(document.querySelector("#windows-form"), "windows")
+        bindUpload(document.querySelector("#macos-form"), "macos")
+        loadInfo()
+    </script>
+</body>
+</html>

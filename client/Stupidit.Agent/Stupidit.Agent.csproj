@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <AssemblyName>Stupidit.Agent</AssemblyName>
+    <RootNamespace>Stupidit.Agent</RootNamespace>
+    <Version>1.2.0</Version>
+    <Product>信息系统客户端</Product>
+    <Company>Stupidit</Company>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="System.IO.Pipes.AccessControl" Version="5.0.0" />
+    <PackageReference Include="System.Management" Version="8.0.0" />
+    <PackageReference Include="System.ServiceProcess.ServiceController" Version="8.0.0" />
+    <PackageReference Include="System.Text.Encoding.CodePages" Version="8.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\Stupidit.NetTest\NetworkTester.cs" Link="NetTest\NetworkTester.cs" />
+    <Compile Include="..\Stupidit.NetTest\TestModels.cs" Link="NetTest\TestModels.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="apple-touch-icon.png" LogicalName="Stupidit.Agent.apple-touch-icon.png" />
+  </ItemGroup>
+</Project>

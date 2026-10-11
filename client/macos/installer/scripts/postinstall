@@ -1,0 +1,19 @@
+#!/bin/bash
+# 安装完成后为当前登录用户启动客户端。安装器脚本以 root 运行。
+APP="/Applications/信息系统客户端.app"
+if [[ ! -d "$APP" ]]; then
+    exit 0
+fi
+
+CONSOLE_USER=$(stat -f "%Su" /dev/console 2>/dev/null || true)
+if [[ -z "$CONSOLE_USER" || "$CONSOLE_USER" == "root" || "$CONSOLE_USER" == "loginwindow" ]]; then
+    exit 0
+fi
+CONSOLE_UID=$(id -u "$CONSOLE_USER" 2>/dev/null || true)
+if [[ -z "$CONSOLE_UID" ]]; then
+    exit 0
+fi
+
+sleep 1
+launchctl asuser "$CONSOLE_UID" open "$APP" >/dev/null 2>&1 || true
+exit 0

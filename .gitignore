@@ -1,0 +1,20 @@
+# Python 虚拟环境与缓存
+__pycache__/
+*.py[cod]
+server/Include/
+server/Lib/
+server/Scripts/
+server/pyvenv.cfg
+*.sqlite3
+server/stupidit/remote_files/
+
+# 本机编辑器配置
+.vscode/
+
+# 系统文件
+Thumbs.db
+Desktop.ini
+
+# 部署私钥与本机站点配置
+*.pem
+/Caddyfile

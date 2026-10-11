@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>隐私策略 - 计算机信息系统收集应用</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: #f7f6f2;
+            color: #2c2a27;
+            line-height: 1.75;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans CJK SC", sans-serif;
+        }
+        header {
+            background: #fff;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(187, 142, 17, 0.1);
+        }
+        .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .logo-icon {
+            width: 32px; height: 32px;
+            background: linear-gradient(135deg, #bb8e11, #946f0b);
+            clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+        }
+        .logo-text { font-size: 20px; font-weight: 700; color: #bb8e11; }
+        .nav a { color: #5c5850; text-decoration: none; font-size: 14px; margin-left: 22px; }
+        .nav a:hover { color: #bb8e11; }
+        main { width: min(800px, calc(100% - 32px)); margin: 40px auto 64px; }
+        h1 { font-size: 32px; letter-spacing: -0.03em; margin-bottom: 8px; }
+        .meta { color: #5c5850; margin-bottom: 28px; }
+        article {
+            background: #fff;
+            border-radius: 16px;
+            padding: 28px 28px 12px;
+            box-shadow: 0 10px 30px rgba(44, 42, 39, 0.05);
+        }
+        h2 { font-size: 20px; margin: 28px 0 8px; }
+        p, li { margin-bottom: 10px; }
+        ul { padding-left: 1.2em; }
+        a { color: #946f0b; }
+        footer { text-align: center; color: #8a847a; font-size: 13px; padding-bottom: 28px; }
+    </style>
+</head>
+<body>
+    <header>
+        <a class="logo" href="/">
+            <span class="logo-icon"></span>
+            <span class="logo-text">信息系统</span>
+        </a>
+        <nav class="nav">
+            <a href="/download/">客户端下载</a>
+        </nav>
+    </header>
+    <main>
+        <h1>隐私策略</h1>
+        <p class="meta">计算机信息系统收集应用 · 部署前请按你的组织修改本页 · 生效日期：2026年10月9日</p>
+        <article>
+            <p>本策略说明「计算机信息系统收集应用」（以下简称“本应用”）处理哪些个人数据、用于什么目的、在什么情况下向他人提供，以及你如何查阅和控制这些数据。本策略按这些方面编写，便于和组织、员工及商店审核阅读。它只描述本应用和与之连接的信息系统，不描述 Microsoft 商店或 Windows 本身。</p>
+            <p>从 Microsoft Store 获取或更新本应用时，Microsoft 对商店帐户、付款和下载记录的处理适用 <a href="https://www.microsoft.com/zh-cn/privacy/privacystatement">Microsoft 隐私声明</a>。</p>
+
+            <h2>我们收集的个人数据</h2>
+            <p>本应用只收集完成计算机资产登记和网络测试所需要的数据。你在登录时填写的内容，以及应用从本机读取后发往服务器的内容，如下。</p>
+            <p>你提供的数据：</p>
+            <ul>
+                <li>服务器地址。</li>
+                <li>登录用户名，以及用于登录的密码。密码只在登录时发送。应用在本机保存的是登录后的访问令牌，不保存密码本身。服务器只保存密码的散列值。</li>
+                <li>公司代码。应用用它把这台计算机归入对应组织。</li>
+            </ul>
+            <p>在你登录并填写公司代码之后，应用会按你设置的间隔，或在你点击更新时，从本机读取并发送：</p>
+            <ul>
+                <li>计算机名。</li>
+                <li>当前 IP 地址。</li>
+                <li>当前 Windows 用户名。计算机加入域时，其中包含域名。</li>
+                <li>处理器、内存容量、显卡、主板和计算机型号。</li>
+                <li>设备序列号或主板 UUID。</li>
+                <li>本次上报时间，以及你设置的上报间隔。</li>
+            </ul>
+            <p>网络测试需要你单独打开并执行。只有这时，应用才会额外收集：</p>
+            <ul>
+                <li>计算机名、当前 Windows 用户和测试时间。</li>
+                <li>对组织预先配置的地址进行连通测试和路由跟踪的结果。</li>
+                <li>当时已连接网卡的名称、描述、状态、IP 地址、MAC 地址、网关、DNS 和链路速率。无线网还会包含无线网络名称。</li>
+                <li>按组织配置的共享路径测量下载和上传速度的结果，包括是否成功、传输字节数、耗时和速率。</li>
+            </ul>
+            <p>网络测试不收集共享文件夹的密码，也不保存被传输文件的内容。测速时写入的是临时文件，测量结束后删除。</p>
+            <p>本应用不收集浏览历史、电子邮件、聊天内容、通讯录、精确地理位置、生物识别信息、支付信息、照片或语音，也不为广告或刻画个人兴趣而收集数据。</p>
+            <p>服务器地址、访问令牌、用户名、公司代码、上报间隔和最近一次上报结果保存在这台计算机的当前用户数据中，用于下次启动时继续上报。</p>
+
+            <h2>我们如何使用个人数据</h2>
+            <ul>
+                <li>在所属公司名下建立和更新计算机资产记录，供组织管理员查看设备配置、使用人和最近是否在线。</li>
+                <li>在你执行网络测试时，保存连通性、路由、网卡和共享拷贝速度，供组织了解网络状况。</li>
+                <li>验证登录身份，并按公司代码把记录归入对应组织。</li>
+                <li>在你已登录时检查是否有新的客户端版本。这项检查使用现有访问令牌，不再额外读取设备清单。</li>
+            </ul>
+            <p>这些数据不用于广告，不出售，也不用于训练对外提供的人工智能模型。</p>
+
+            <h2>我们披露个人数据的原因</h2>
+            <ul>
+                <li>向你填写的公司代码所对应的组织及其管理员提供。管理员可以在信息系统中查看、更正或删除计算机记录和网络测试记录。</li>
+                <li>发送到你在应用中填写的服务器。该服务器由提供本应用的运营者维护，或由你的组织自行指定。</li>
+                <li>在法律要求、司法或行政程序需要，或为保护用户、组织及服务的安全与合法权益时，依法提供。</li>
+            </ul>
+            <p>我们不把这些数据提供给广告商或数据经纪商。</p>
+
+            <h2>如何访问和控制你的个人数据</h2>
+            <ul>
+                <li>你可以不填写服务器地址、用户名、密码或公司代码。若不提供，应用无法完成资产登记。</li>
+                <li>你可以关闭开机自动启动，并停止使用上报和网络测试。</li>
+                <li>你可以退出登录或卸载应用，以删除本机保存的访问令牌和配置。从 Microsoft Store 卸载时，Windows 会一并删除该应用的本地数据。</li>
+                <li>服务器上的资产记录和网络测试记录，请向你所在组织的管理员提出查阅、更正或删除。组织管理员可以在后台处理这些记录。</li>
+            </ul>
+            <p>如果本应用由你的单位安装并管理，请先联系单位管理员。单位对如何使用这些资产数据负责。</p>
+
+            <h2>儿童</h2>
+            <p>本应用用于组织管理其计算机，不以未满 14 周岁的儿童为服务对象，也不会有意收集儿童的个人数据。如发现误收集，请按下方联系方式通知我们，我们会删除相应记录。</p>
+
+            <h2>存储和处理</h2>
+            <p>资产和测试记录保存在应用中填写的那台服务器上。记录保留到组织不再需要该计算机或该次测试为止；管理员删除后，相应数据即从系统中去除。本机访问令牌在退出登录、删除配置或卸载应用后不再使用。</p>
+            <p>资产数据仅对已登录的本组织用户，以及具备管理权限的人员可见。</p>
+
+            <h2>由组织提供本应用时</h2>
+            <p>若雇主或其他组织要求安装本应用，该组织可以指定服务器地址和公司代码，查看归入该公司的计算机与网络测试结果，并决定记录保留多久。本策略说明应用收集什么、发往哪里。组织自身的规章制度可能另有要求。</p>
+
+            <h2>本策略的更新</h2>
+            <p>我们可能更新本策略。更新后的文本公布在本页，并修改上方的生效日期。</p>
+
+            <h2>联系我们</h2>
+            <p>个人数据相关请求，请联系你所在组织的管理员。部署时请把这里改成你的组织联系方式。</p>
+        </article>
+    </main>
+    <footer>信息系统</footer>
+</body>
+</html>

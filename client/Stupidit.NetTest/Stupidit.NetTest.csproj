@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationIcon>..\Stupidit.Agent\app.ico</ApplicationIcon>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <AssemblyName>Stupidit.NetTest</AssemblyName>
+    <RootNamespace>Stupidit.NetTest</RootNamespace>
+    <Version>1.0.0</Version>
+    <Product>网络测试</Product>
+    <Company>Stupidit</Company>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="System.Text.Encoding.CodePages" Version="8.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="..\Stupidit.Agent\apple-touch-icon.png" LogicalName="Stupidit.NetTest.apple-touch-icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="nettest.slot.dll" CopyToPublishDirectory="PreserveNewest" Link="nettest.slot.dll">
+      <ExcludeFromSingleFile>false</ExcludeFromSingleFile>
+    </Content>
+  </ItemGroup>
+</Project>

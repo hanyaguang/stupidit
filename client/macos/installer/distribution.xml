@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<installer-gui-script minSpecVersion="2">
+    <title>信息系统 1.1.0</title>
+    <organization>com.stupidit</organization>
+    <domains enable_anywhere="false" enable_currentUserHome="false" enable_localSystem="true"/>
+    <options customize="never" require-scripts="false" hostArchitectures="arm64"/>
+    <allowed-os-versions>
+        <os-version min="13.0"/>
+    </allowed-os-versions>
+    <welcome file="welcome.html" mime-type="text/html"/>
+    <conclusion file="conclusion.html" mime-type="text/html"/>
+    <choices-outline>
+        <line choice="agent"/>
+    </choices-outline>
+    <choice id="agent" title="信息系统客户端" description="安装菜单栏客户端，用于向信息系统登记这台 Mac。" start_selected="true">
+        <pkg-ref id="com.stupidit.agent"/>
+    </choice>
+    <pkg-ref id="com.stupidit.agent" version="1.1.0" onConclusion="none">信息系统客户端.pkg</pkg-ref>
+</installer-gui-script>
